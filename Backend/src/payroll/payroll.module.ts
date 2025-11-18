@@ -6,6 +6,8 @@ import { PayrollController } from './payroll.controller';
 import { Claim, ClaimSchema } from './schemas/claim.schema';
 import { Dispute, DisputeSchema } from './schemas/dispute.schema';
 import { TaxDocument, TaxDocumentSchema } from './schemas/tax-document.schema';
+import { Report, ReportSchema } from './schemas/report.schema';
+import { ReportService } from './report.service';
 
 @Module({
   imports: [
@@ -14,9 +16,10 @@ import { TaxDocument, TaxDocumentSchema } from './schemas/tax-document.schema';
       { name: Claim.name, schema: ClaimSchema },
       { name: Dispute.name, schema: DisputeSchema },
       { name: TaxDocument.name, schema: TaxDocumentSchema },
+      { name: Report.name, schema: ReportSchema },
     ]),
   ],
-  providers: [PayrollService],
+  providers: [PayrollService, ReportService],
   controllers: [PayrollController],
 })
 export class PayrollModule {}
