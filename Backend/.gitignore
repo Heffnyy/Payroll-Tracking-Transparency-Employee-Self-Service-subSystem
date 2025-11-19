@@ -56,7 +56,16 @@ pids
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 
-performance/
-org/
-auth/
-employee/
+dto/
+employee.controller.ts
+employee.service.ts
+employee.controller.spec.ts
+employee.service.spec.ts
+performance.controller.spec.ts
+performance.service.spec.ts
+performance.controller.ts
+performance.service.ts
+org.controller.ts
+org.service.ts
+org.controller.spec.ts
+org.service.spec.ts
