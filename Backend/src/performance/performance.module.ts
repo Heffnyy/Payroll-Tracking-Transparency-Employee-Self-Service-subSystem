@@ -2,7 +2,6 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { PerformanceController } from './performance.controller';
 import { PerformanceService } from './performance.service';
-
 import {
   AppraisalTemplate,
   AppraisalTemplateSchema,
@@ -12,23 +11,26 @@ import {
   AppraisalCycleSchema,
 } from './models/appraisal-cycle.schema';
 import {
-  PerformanceReview,
-  PerformanceReviewSchema,
-} from './models/performance-review.schema';
+  AppraisalAssignment,
+  AppraisalAssignmentSchema,
+} from './models/appraisal-assignment.schema';
 import {
-  ReviewDispute,
-  ReviewDisputeSchema,
-} from './models/review-dispute.schema';
-import { Employee, EmployeeSchema } from '../employee/models/employee.schema';
+  AppraisalRecord,
+  AppraisalRecordSchema,
+} from './models/appraisal-record.schema';
+import {
+  AppraisalDispute,
+  AppraisalDisputeSchema,
+} from './models/appraisal-dispute.schema';
 
 @Module({
   imports: [
     MongooseModule.forFeature([
       { name: AppraisalTemplate.name, schema: AppraisalTemplateSchema },
       { name: AppraisalCycle.name, schema: AppraisalCycleSchema },
-      { name: PerformanceReview.name, schema: PerformanceReviewSchema },
-      { name: ReviewDispute.name, schema: ReviewDisputeSchema },
-      { name: Employee.name, schema: EmployeeSchema },
+      { name: AppraisalAssignment.name, schema: AppraisalAssignmentSchema },
+      { name: AppraisalRecord.name, schema: AppraisalRecordSchema },
+      { name: AppraisalDispute.name, schema: AppraisalDisputeSchema },
     ]),
   ],
   controllers: [PerformanceController],
