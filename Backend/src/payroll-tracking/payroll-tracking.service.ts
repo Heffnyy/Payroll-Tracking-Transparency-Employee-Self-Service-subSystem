@@ -25,12 +25,10 @@ export class PayrollTrackingService {
       amount: dto.amount,
       status: ClaimStatus.UNDER_REVIEW,
     });
-    // Use toObject to get timestamps
-    const createdObj = created.toObject();
     return {
       id: claimId,
-      status: createdObj.status,
-      submittedAt: createdObj.createdAt,
+      status: created.status,
+      submittedAt: created.get('createdAt'),
     };
   }
 
@@ -45,11 +43,10 @@ export class PayrollTrackingService {
       payslipId: dto.payslipId,
       status: DisputeStatus.UNDER_REVIEW,
     });
-    const createdObj = created.toObject();
     return {
       id: disputeId,
-      status: createdObj.status,
-      submittedAt: createdObj.createdAt,
+      status: created.status,
+      submittedAt: created.get('createdAt'),
     };
   }
 }
