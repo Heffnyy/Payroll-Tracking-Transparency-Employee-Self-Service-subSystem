@@ -28,7 +28,7 @@ export class PayrollTrackingService {
     return {
       id: claimId,
       status: created.status,
-      submittedAt: (created as any).createdAt,
+      submittedAt: created.get('createdAt'),
     };
   }
 
@@ -46,7 +46,7 @@ export class PayrollTrackingService {
     return {
       id: disputeId,
       status: created.status,
-      submittedAt: (created as any).createdAt,
+      submittedAt: created.get('createdAt'),
     };
   }
 }
